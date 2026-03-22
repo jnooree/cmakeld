@@ -1,0 +1,48 @@
+# Require clangd v22
+CompileFlags:
+  # If these flags are updated, .clang-tidy should be updated as well
+  Add:
+    - -xc++
+    - -Weverything
+    - -Wno-c++98-compat
+    - -Wno-c++98-compat-pedantic
+    - -Wno-c++98-c++11-compat-binary-literal
+    - -Wno-c++03-compat
+    - -Wno-exit-time-destructors
+    - -Wno-global-constructors
+    - -Wno-thread-safety-negative
+    - -Wno-sign-compare
+    - -Wno-sign-conversion
+    - -Wno-padded
+    - -Wno-weak-vtables
+    - -Wno-ignored-optimization-argument
+    - -Wno-unused-macros
+    - -Wno-disabled-macro-expansion
+    - -Wno-unsafe-buffer-usage
+    - -Wno-switch-default
+    - -Wno-nrvo
+  Remove:
+    - "-fsanitize=*"
+    - "-flto*"
+Index:
+  StandardLibrary: Yes
+Style:
+  FullyQualifiedNamespaces: true
+Diagnostics:
+  UnusedIncludes: Strict
+Completion:
+  AllScopes: true
+Hover:
+  ShowAKA: Yes
+InlayHints:
+  BlockEnd: Yes
+  Designators: Yes
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+---
+If:
+  PathMatch: "(third-party|build/.*_deps)/.*"
+Diagnostics:
+  Suppress: "*"
+  UnusedIncludes: None
