@@ -7,7 +7,6 @@
 
 namespace cmaked {
 namespace {
-
 TEST(ConfigTest, ParsesJsonWithComments) {
   const std::filesystem::path path = std::filesystem::temp_directory_path()
                                      / "cmake-language-server-config.jsonc";
@@ -39,6 +38,5 @@ TEST(ConfigTest, MissingFileUsesDefaults) {
   EXPECT_TRUE(config->enable_hover);
   EXPECT_TRUE(config->enable_completion);
 }
-
 }  // namespace
 }  // namespace cmaked

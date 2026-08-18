@@ -2,6 +2,7 @@
 #define CMAKED_CMAKE_DOCUMENT_H_
 
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <absl/status/statusor.h>
@@ -9,7 +10,6 @@
 #include "lsp_types.h"
 
 namespace cmaked {
-
 struct TextChange {
   bool has_range = false;
   Range range;
@@ -19,11 +19,11 @@ struct TextChange {
 class CMakeDocument {
 public:
   CMakeDocument() = default;
-  explicit CMakeDocument(std::string uri);
+  explicit CMakeDocument(std::string_view uri);
 
-  void set_text(std::string text);
+  void set_text(std::string_view text);
   absl::StatusOr<std::string> apply_change(const TextChange &change) const;
-  void update_text(std::string text);
+  void update_text(std::string_view text);
 
   const std::string &uri() const;
   const std::string &text() const;
@@ -41,7 +41,6 @@ private:
   std::string text_;
   std::vector<std::size_t> line_offsets_;
 };
-
 }  // namespace cmaked
 
 #endif /* CMAKED_CMAKE_DOCUMENT_H_ */

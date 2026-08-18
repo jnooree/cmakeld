@@ -4,28 +4,20 @@
 #include <cctype>
 #include <optional>
 #include <string>
-#include <utility>
+#include <string_view>
 #include <vector>
 
 #include <absl/status/status.h>
+#include <absl/strings/ascii.h>
 #include <absl/strings/str_cat.h>
 
 #include "builtin_commands.h"
 
 namespace cmaked {
 namespace {
-
 bool is_word_character(char value) {
   const unsigned char c = static_cast<unsigned char>(value);
   return std::isalnum(c) != 0 || c == '_';
-}
-
-std::string ascii_lower(std::string text) {
-  std::transform(text.begin(), text.end(), text.begin(),
-                 [](unsigned char value) {
-                   return static_cast<char>(std::tolower(value));
-                 });
-  return text;
 }
 
 Position offset_to_position(const std::vector<std::size_t> &line_offsets,
@@ -48,15 +40,14 @@ bool is_line_comment_start(const std::string &text, std::size_t offset,
                            bool in_string) {
   return !in_string && text[offset] == '#';
 }
-
 }  // namespace
 
-CMakeDocument::CMakeDocument(std::string uri): uri_(std::move(uri)) {
+CMakeDocument::CMakeDocument(std::string_view uri): uri_(uri) {
   line_offsets_ = compute_line_offsets();
 }
 
-void CMakeDocument::set_text(std::string text) {
-  text_ = std::move(text);
+void CMakeDocument::set_text(std::string_view text) {
+  text_ = text;
   line_offsets_ = compute_line_offsets();
 }
 
@@ -77,8 +68,8 @@ CMakeDocument::apply_change(const TextChange &change) const {
   return updated;
 }
 
-void CMakeDocument::update_text(std::string text) {
-  text_ = std::move(text);
+void CMakeDocument::update_text(std::string_view text) {
+  text_ = text;
   line_offsets_ = compute_line_offsets();
 }
 
@@ -194,6 +185,7 @@ AnalysisResult CMakeDocument::analyze() const {
   return result;
 }
 
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 std::vector<CompletionItem> CMakeDocument::completions() const {
   std::vector<CompletionItem> items;
   items.reserve(builtin_commands().size());
@@ -206,7 +198,7 @@ std::vector<CompletionItem> CMakeDocument::completions() const {
 
 std::optional<HoverResult>
 CMakeDocument::hover(const Position &position) const {
-  const std::string word = ascii_lower(word_at_position(position));
+  const std::string word = absl::AsciiStrToLower(word_at_position(position));
   if (word.empty()) {
     return std::nullopt;
   }
@@ -287,5 +279,4 @@ std::string CMakeDocument::word_at_position(const Position &position) const {
   }
   return text_.substr(start, end - start);
 }
-
 }  // namespace cmaked

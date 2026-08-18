@@ -14,7 +14,6 @@
 #include "json_rpc_connection.h"
 
 namespace cmaked {
-
 class LspServer {
 public:
   LspServer(std::istream &input, std::ostream &output, ServerConfig config);
@@ -44,7 +43,6 @@ private:
 };
 
 ServerConfig load_server_config(const std::filesystem::path &workspace_root);
-
 }  // namespace cmaked
 
 #endif /* CMAKED_LSP_SERVER_H_ */

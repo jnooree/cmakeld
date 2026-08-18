@@ -4,7 +4,6 @@
 
 namespace cmaked {
 namespace {
-
 TEST(CMakeDocumentTest, ReportsUnbalancedParentheses) {
   CMakeDocument document("file:///CMakeLists.txt");
   document.set_text("project(example\n");
@@ -53,6 +52,5 @@ TEST(CMakeDocumentTest, AppliesRangeEdits) {
   ASSERT_TRUE(updated.ok());
   EXPECT_EQ(*updated, "project(bar)\n");
 }
-
 }  // namespace
 }  // namespace cmaked

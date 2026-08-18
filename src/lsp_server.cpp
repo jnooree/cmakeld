@@ -9,9 +9,10 @@
 #include <absl/strings/str_cat.h>
 #include <nlohmann/json.hpp>
 
+#include "cmaked.h"
+
 namespace cmaked {
 namespace {
-
 nlohmann::json to_json(const Position &position) {
   return {
     {      "line",      position.line },
@@ -71,7 +72,6 @@ TextChange parse_text_change(const nlohmann::json &payload) {
   }
   return change;
 }
-
 }  // namespace
 
 LspServer::LspServer(std::istream &input, std::ostream &output,
@@ -146,12 +146,12 @@ absl::Status LspServer::handle_initialize(const nlohmann::json &message) {
     {     "completionProvider", { { "resolveProvider", false } } },
     { "documentSymbolProvider",                             true },
   };
-  return send_response(message.at("id"),
-                       {
-                           { "capabilities",capabilities                                       },
-                           {   "serverInfo",
-                            { { "name", "cmake-language-server" },
-                            { "version", "0.1.0" } } }
+  return send_response(
+      message.at("id"),
+      {
+          { "capabilities",   capabilities                           },
+          {   "serverInfo",
+           { { "name", kCmakedName }, { "version", kCmakedVersion } } }
   });
 }
 
@@ -303,5 +303,4 @@ ServerConfig load_server_config(const std::filesystem::path &workspace_root) {
   }
   return *loaded;
 }
-
 }  // namespace cmaked

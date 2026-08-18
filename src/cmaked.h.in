@@ -1,0 +1,13 @@
+#ifndef CMAKED_CMAKED_H_
+#define CMAKED_CMAKED_H_
+
+#include <string_view>
+
+namespace cmaked {
+// NOLINTBEGIN(clang-diagnostic-unused-const-variable)
+constexpr std::string_view kCmakedName = "@PROJECT_NAME@";
+constexpr std::string_view kCmakedVersion = "@PROJECT_VERSION@";
+// NOLINTEND(clang-diagnostic-unused-const-variable)
+}  // namespace cmaked
+
+#endif /* CMAKED_CMAKED_H_ */
